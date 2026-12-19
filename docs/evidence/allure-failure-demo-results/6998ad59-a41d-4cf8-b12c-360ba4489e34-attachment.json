@@ -1,0 +1,7 @@
+{
+  "test" : "demonstrateFailureEvidence",
+  "browser" : "chrome",
+  "category" : "ASSERTION",
+  "exceptionType" : "AssertionError",
+  "projectFrames" : [ "com.commerceiq.tests.FailureDemoTest.demonstrateFailureEvidence:11" ]
+}

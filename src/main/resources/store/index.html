@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CommerceIQ • Demo shop</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#162a2b;background:#f4f6f3;--green:#116b57;--border:#dfe8e2}*{box-sizing:border-box}
+body{margin:0}header{background:#173d35;color:white;padding:24px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px}header span{color:#c7e2d3;font-size:14px}main{max-width:1180px;margin:auto;padding:32px 20px}
+h2{font-size:23px;margin:0 0 16px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:24px;align-items:start}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}input{width:100%;border:1px solid #9eafa7;border-radius:8px;padding:11px;font-size:16px}
+button{background:var(--green);color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:650;font-size:14px}
+button:disabled{background:#c4ceca;color:#46544f;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #d79b34;outline-offset:2px}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.product,.cart{background:white;border:1px solid var(--border);border-radius:16px;padding:18px}
+.product .tile{height:76px;background:#e6f0ea;border-radius:10px;display:grid;place-items:center;font-size:33px}.product h3{font-size:17px;margin:12px 0 4px}.product p{margin:6px 0;font-weight:650}
+small{color:#547266}.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:10px 0}.line span:first-child{flex:1;min-width:100px}.line button{padding:6px 10px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:19px;margin:20px 0}.cart form button{width:100%;margin-top:12px}.notice{overflow-wrap:anywhere;padding:12px;background:#dff3e9;border-radius:8px;margin-top:12px}
+.error{color:#8b2920;background:#fcebe9}.empty{color:#66756e}.muted{color:#66756e;font-size:14px;margin-bottom:20px}
+@media(max-width:740px){main{padding:20px 14px}.layout{grid-template-columns:1fr}.catalog{gap:10px}.product{padding:12px}.product h3{font-size:15px}}
+@media(max-width:360px){.catalog{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>CommerceIQ</h1><span>Sandbox store · no real payment</span></header>
+<main><h2>Shop the collection</h2><p class="muted">Explore, add items and complete a simulated checkout.</p>
+<div class="layout"><section aria-label="Catalog"><label for="search">Search products</label><input id="search" data-testid="search" placeholder="Search by name or category">
+<div id="products" data-testid="products" class="catalog" aria-live="polite"></div></section>
+<section class="cart" aria-labelledby="cart-title"><h2 id="cart-title">Your cart</h2><div id="lines" data-testid="cart-lines"></div>
+<div class="total"><span>Total</span><span data-testid="cart-total" id="total" data-cents="0">₹0.00</span></div>
+<form id="checkout" novalidate><label for="email">Email address</label><input type="email" id="email" data-testid="email" placeholder="shopper@example.test" required>
+<button type="submit" id="submit" data-testid="checkout">Place order</button></form>
+<div id="status" data-testid="status" aria-live="polite" hidden></div></section></div></main>
+<script>
+const byId=id=>document.getElementById(id);
+let products=[], cart=new Map(), requestId=crypto.randomUUID?.() || String(Date.now())+'_'+Math.random().toString(36).slice(2), busy=false;
+const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(n/100);
+const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
+function draw(){
+ const filter=byId('search').value.toLowerCase().trim(), root=byId('products');root.replaceChildren();
+ products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(filter)).forEach(p=>{
+  const card=el('article',null,'product');card.dataset.testid='product-'+p.sku;
+  const icons={BAG:'👜',MUG:'☕',KEY:'⌨️',SOLD:'🎧'};
+  const tile=el('div',icons[p.sku]||'•','tile');tile.setAttribute('aria-hidden','true');
+  const add=el('button',p.stock?'Add to cart':'Sold out');add.dataset.testid='add-'+p.sku;add.disabled=p.stock===0||(cart.get(p.sku)||0)>=5||busy;
+  add.addEventListener('click',()=>{cart.set(p.sku,(cart.get(p.sku)||0)+1);changed()});
+  card.append(tile,el('h3',p.name),el('small',p.category),el('p',money(p.priceCents)),add);root.append(card);
+ });
+ if(!root.children.length)root.append(el('p','No matching products','empty'));
+}
+function changed(){requestId=crypto.randomUUID?.()||String(Date.now())+'_'+Math.random().toString(36).slice(2);byId('status').hidden=true;byId('status').removeAttribute('data-order-id');draw();drawCart()}
+function drawCart(){
+ const root=byId('lines');root.replaceChildren();let total=0;
+ for(const [sku,qty] of cart){const p=products.find(x=>x.sku===sku);total+=p.priceCents*qty;
+  const row=el('div',null,'line');row.dataset.testid='line-'+sku;
+  const minus=el('button','−');minus.setAttribute('aria-label','Decrease '+p.name);minus.dataset.testid='minus-'+sku;minus.disabled=busy;
+  minus.onclick=()=>{qty===1?cart.delete(sku):cart.set(sku,qty-1);changed()};
+  const q=el('span',String(qty));q.dataset.testid='quantity-'+sku;row.append(el('span',p.name),minus,q,el('span',money(p.priceCents*qty)));root.append(row);
+ }
+ if(!cart.size)root.append(el('p','Your cart is empty','empty'));
+ byId('total').textContent=money(total);byId('total').dataset.cents=total;byId('submit').disabled=busy||!cart.size;byId('email').disabled=busy;
+}
+function notice(text,isError,id){const node=byId('status');node.hidden=false;node.className='notice'+(isError?' error':'');node.textContent=text;node.dataset.state=isError?'error':'confirmed';if(id)node.dataset.orderId=id;else node.removeAttribute('data-order-id')}
+byId('search').addEventListener('input',draw);
+byId('email').addEventListener('input',()=>{requestId=crypto.randomUUID?.()||String(Date.now())+'_'+Math.random().toString(36).slice(2);byId('status').hidden=true});
+byId('checkout').addEventListener('submit',async event=>{
+ event.preventDefault();if(busy||!cart.size)return;
+ if(!byId('email').validity.valid){notice('Enter a valid email address.',true);return}
+ busy=true;draw();drawCart();
+ try{
+  const res=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId,email:byId('email').value,items:[...cart].map(([sku,quantity])=>({sku,quantity}))})});
+  const data=await res.json();if(!res.ok){notice(data.error,true);return}
+  cart.clear();requestId=crypto.randomUUID?.()||String(Date.now())+'_'+Math.random().toString(36).slice(2);notice('Order confirmed: '+data.id,false,data.id);
+ }catch(error){notice('Checkout temporarily unavailable. Try again.',true)}
+ finally{busy=false;draw();drawCart()}
+});
+drawCart();fetch('/api/products').then(r=>{if(!r.ok)throw Error();return r.json()}).then(p=>{products=p;draw()}).catch(()=>notice('Catalog temporarily unavailable.',true));
+</script></body></html>

@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="performance" parallel="methods" thread-count="3" data-provider-thread-count="2" verbose="1">
+ <listeners>
+  <listener class-name="com.commerceiq.core.StoreLifecycle"/>
+  <listener class-name="com.commerceiq.core.FailureListener"/>
+ </listeners>
+ <test name="Performance gate"><classes><class name="com.commerceiq.tests.PerformanceTest"/></classes></test>
+</suite>

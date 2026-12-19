@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="2.389" tests="1" skipped="0" failures="1" errors="0">
+<testcase classname="Deliberate BDD failure evidence" name="Demonstrate screenshot and AI triage without masking a failed assertion" time="1.999">
+<failure type="java.lang.AssertionError" message="expected [1] but found [129900]">
+<![CDATA[java.lang.AssertionError: expected [1] but found [129900]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1578)
+	at org.testng.Assert.assertEqualsImpl(Assert.java:150)
+	at org.testng.Assert.assertEquals(Assert.java:132)
+	at org.testng.Assert.assertEquals(Assert.java:1419)
+	at org.testng.Assert.assertEquals(Assert.java:1383)
+	at org.testng.Assert.assertEquals(Assert.java:1429)
+	at com.commerceiq.bdd.steps.ShopSteps.cartTotal(ShopSteps.java:35)
+	at ✽.the cart total is 1 minor units(classpath:features/failure_demo.feature:7)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the shopper opens the catalog.........................................passed
+When the shopper adds "MUG" to the cart 1 time..............................passed
+Then the cart total is 1 minor units........................................failed
+]]></system-out>
+</testcase>
+</testsuite>

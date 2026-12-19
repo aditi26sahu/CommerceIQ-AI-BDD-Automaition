@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="2.578" tests="9" skipped="0" failures="0" errors="0">
+<testcase classname="Transactional order service" name="Catalog returns the seeded stock contract" time="2.101">
+<system-out><![CDATA[
+When the catalog API is queried.............................................passed
+Then the API returns HTTP 200...............................................passed
+And the catalog contains 4 products and "SOLD" has zero stock...............passed
+]]></system-out>
+</testcase>
+<testcase classname="Transactional order service" name="Server calculates the purchase total and persists the confirmed order" time="2.097">
+<system-out><![CDATA[
+Given a new checkout request for "KEY" with quantity 2......................passed
+When the checkout API receives the request..................................passed
+Then the API returns HTTP 201...............................................passed
+And the order matches its JSON schema and totals 1399800 minor units........passed
+And the database stores a confirmed order totaling 1399800 minor units......passed
+And the database contains these exact order items:..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Transactional order service" name="Reject invalid order data without persistence - #1.1" time="2.044">
+<system-out><![CDATA[
+Given a new checkout request for "SOLD" with quantity 1.....................passed
+When the checkout API receives the request..................................passed
+Then the API returns HTTP 409...............................................passed
+And the API returns error "OUT_OF_STOCK"....................................passed
+And no order is persisted for the request...................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Transactional order service" name="Reject invalid order data without persistence - #1.3" time="0.042">
+<system-out><![CDATA[
+Given a new checkout request for "MUG" with quantity 0......................passed
+When the checkout API receives the request..................................passed
+Then the API returns HTTP 400...............................................passed
+And the API returns error "INVALID_CART"....................................passed
+And no order is persisted for the request...................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Transactional order service" name="Reject invalid order data without persistence - #1.2" time="0.042">
+<system-out><![CDATA[
+Given a new checkout request for "UNKNOWN" with quantity 1..................passed
+When the checkout API receives the request..................................passed
+Then the API returns HTTP 400...............................................passed
+And the API returns error "UNKNOWN_SKU".....................................passed
+And no order is persisted for the request...................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Transactional order service" name="Reject invalid order data without persistence - #1.4" time="0.043">
+<system-out><![CDATA[
+Given a new checkout request for "MUG" with quantity 6......................passed
+When the checkout API receives the request..................................passed
+Then the API returns HTTP 400...............................................passed
+And the API returns error "INVALID_CART"....................................passed
+And no order is persisted for the request...................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Transactional order service" name="Reject a mixed valid and sold-out cart atomically" time="0.044">
+<system-out><![CDATA[
+Given a new checkout request containing:....................................passed
+When the checkout API receives the request..................................passed
+Then the API returns HTTP 409...............................................passed
+And the API returns error "OUT_OF_STOCK"....................................passed
+And no order is persisted for the request...................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Transactional order service" name="A missing order is not fabricated" time="0.051">
+<system-out><![CDATA[
+When the order API retrieves an unknown order...............................passed
+Then the API returns HTTP 404...............................................passed
+And the API returns error "ORDER_NOT_FOUND".................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Transactional order service" name="Duplicate checkout remains idempotent and detects a changed request" time="0.091">
+<system-out><![CDATA[
+Given a new checkout request for "MUG" with quantity 2......................passed
+When two identical checkout requests arrive concurrently....................passed
+Then one request creates the order and the other returns the same order.....passed
+And exactly one order is persisted for the request..........................passed
+And the database contains these exact order items:..........................passed
+When the same request ID is reused with "MUG" quantity 1....................passed
+Then the API returns HTTP 409...............................................passed
+And the API returns error "IDEMPOTENCY_CONFLICT"............................passed
+And exactly one order is persisted for the request..........................passed
+]]></system-out>
+</testcase>
+</testsuite>

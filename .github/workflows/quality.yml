@@ -1,0 +1,92 @@
+name: CommerceIQ quality gates
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -ntp clean test -Papi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-evidence
+          path: |
+            target/surefire-reports
+            target/allure-results
+            target/failure-evidence
+  ui:
+    needs: api
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -ntp clean test -Pui -Dbrowser=${{ matrix.browser }} -Dheadless=true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.browser }}-evidence
+          path: |
+            target/surefire-reports
+            target/allure-results
+            target/failure-evidence
+  bdd:
+    needs: api
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -ntp clean test -Pbdd -Dbrowser=${{ matrix.browser }} -Dheadless=true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bdd-${{ matrix.browser }}-evidence
+          path: |
+            target/cucumber
+            target/surefire-reports
+            target/allure-results
+            target/failure-evidence
+  performance:
+    needs: api
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -ntp clean test -Pperformance -Dperf.p95.ms=1500
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-evidence
+          path: |
+            target/surefire-reports
+            target/allure-results
+            target/performance

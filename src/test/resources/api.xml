@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="api" parallel="methods" thread-count="3" data-provider-thread-count="2" verbose="1">
+ <listeners>
+  <listener class-name="com.commerceiq.core.StoreLifecycle"/>
+  <listener class-name="com.commerceiq.core.FailureListener"/>
+ </listeners>
+ <test name="API, database and AI unit tests"><classes>
+  <class name="com.commerceiq.tests.OrdersApiTest"/>
+  <class name="com.commerceiq.tests.AiTriageTest"/>
+ </classes></test>
+</suite>

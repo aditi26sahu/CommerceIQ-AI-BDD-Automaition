@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.commerceiq</groupId><artifactId>commerceiq-quality-platform</artifactId><version>1.1.0</version>
+  <name>CommerceIQ | AI-assisted Quality Engineering</name>
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <selenium.version>4.27.0</selenium.version><testng.version>7.10.2</testng.version>
+    <cucumber.version>7.20.1</cucumber.version><cucumber.filter.tags>not @demo</cucumber.filter.tags>
+    <allure.version>2.29.1</allure.version><jackson.version>2.18.2</jackson.version>
+    <suite>src/test/resources/testng.xml</suite><browser>chrome</browser><headless>true</headless>
+    <grid.url></grid.url><ai.enabled>false</ai.enabled><perf.p95.ms>1500</perf.p95.ms>
+  </properties>
+  <dependencies>
+    <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><version>2.3.232</version></dependency>
+    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>${jackson.version}</version></dependency>
+    <dependency><groupId>org.seleniumhq.selenium</groupId><artifactId>selenium-java</artifactId><version>${selenium.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>org.testng</groupId><artifactId>testng</artifactId><version>${testng.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>io.cucumber</groupId><artifactId>cucumber-java</artifactId><version>${cucumber.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>io.cucumber</groupId><artifactId>cucumber-testng</artifactId><version>${cucumber.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>io.cucumber</groupId><artifactId>cucumber-picocontainer</artifactId><version>${cucumber.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>io.rest-assured</groupId><artifactId>rest-assured</artifactId><version>5.5.0</version><scope>test</scope></dependency>
+    <dependency><groupId>io.rest-assured</groupId><artifactId>json-schema-validator</artifactId><version>5.5.0</version><scope>test</scope></dependency>
+    <dependency><groupId>io.qameta.allure</groupId><artifactId>allure-testng</artifactId><version>${allure.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-simple</artifactId><version>1.7.36</version><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version>
+      <configuration><suiteXmlFiles><suiteXmlFile>${suite}</suiteXmlFile></suiteXmlFiles>
+        <systemPropertyVariables><cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags><browser>${browser}</browser><headless>${headless}</headless><grid.url>${grid.url}</grid.url><ai.enabled>${ai.enabled}</ai.enabled><perf.p95.ms>${perf.p95.ms}</perf.p95.ms><allure.results.directory>${project.build.directory}/allure-results</allure.results.directory></systemPropertyVariables>
+      </configuration></plugin>
+    <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version><configuration><mainClass>com.commerceiq.store.DemoStore</mainClass></configuration></plugin>
+    <plugin><groupId>io.qameta.allure</groupId><artifactId>allure-maven</artifactId><version>2.15.2</version><configuration><resultsDirectory>${project.build.directory}/allure-results</resultsDirectory><reportVersion>2.29.0</reportVersion></configuration></plugin>
+  </plugins></build>
+  <profiles>
+    <profile><id>bdd</id><properties><suite>src/test/resources/bdd.xml</suite></properties></profile>
+    <profile><id>ui</id><properties><suite>src/test/resources/ui.xml</suite></properties></profile>
+    <profile><id>api</id><properties><suite>src/test/resources/api.xml</suite></properties></profile>
+    <profile><id>performance</id><properties><suite>src/test/resources/performance.xml</suite></properties></profile>
+    <profile><id>cross-browser</id><properties><suite>src/test/resources/cross-browser.xml</suite></properties></profile>
+  </profiles>
+</project>

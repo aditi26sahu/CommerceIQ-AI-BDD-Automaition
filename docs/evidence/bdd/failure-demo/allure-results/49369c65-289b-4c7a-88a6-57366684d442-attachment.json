@@ -1,0 +1,7 @@
+{
+  "test" : "bdd_Demonstrate_screenshot_and_AI_triage_without_masking_a_failed_assertion",
+  "browser" : "chrome",
+  "category" : "ASSERTION",
+  "exceptionType" : "AssertionError",
+  "projectFrames" : [ "com.commerceiq.bdd.steps.ShopSteps.cartTotal:35" ]
+}

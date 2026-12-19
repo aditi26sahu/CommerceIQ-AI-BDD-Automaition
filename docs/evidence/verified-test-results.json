@@ -1,0 +1,324 @@
+{
+  "api": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsInvalidOrdersWithoutPersisting[UNKNOWN, 1, 400, UNKNOWN_SKU, org.testng.TestRunner@13155545](2)",
+        "status": "passed",
+        "time_seconds": 1.848
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "createsOrderWithServerCalculatedPrice[org.testng.TestRunner@13155545](1)",
+        "status": "passed",
+        "time_seconds": 1.85
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsInvalidOrdersWithoutPersisting[SOLD, 1, 409, OUT_OF_STOCK, org.testng.TestRunner@13155545](2)",
+        "status": "passed",
+        "time_seconds": 1.85
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "catalogContract[org.testng.TestRunner@13155545](1)",
+        "status": "passed",
+        "time_seconds": 0.017
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsInvalidOrdersWithoutPersisting[MUG, 6, 400, INVALID_CART, org.testng.TestRunner@13155545](4)",
+        "status": "passed",
+        "time_seconds": 0.009
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsInvalidOrdersWithoutPersisting[MUG, 0, 400, INVALID_CART, org.testng.TestRunner@13155545](4)",
+        "status": "passed",
+        "time_seconds": 0.009
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsMixedCartAtomically[org.testng.TestRunner@13155545](1)",
+        "status": "passed",
+        "time_seconds": 0.01
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsUnknownOrder[org.testng.TestRunner@13155545](1)",
+        "status": "passed",
+        "time_seconds": 0.051
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "simultaneousDuplicateCheckoutIsIdempotent[org.testng.TestRunner@13155545](1)",
+        "status": "passed",
+        "time_seconds": 0.017
+      },
+      {
+        "class": "com.commerceiq.tests.AiTriageTest",
+        "name": "noSecretsOrRawExceptionMessagesInEvidence",
+        "status": "passed",
+        "time_seconds": 0.032
+      },
+      {
+        "class": "com.commerceiq.tests.AiTriageTest",
+        "name": "unavailableLLMDoesNotBreakFallback",
+        "status": "passed",
+        "time_seconds": 0.087
+      },
+      {
+        "class": "com.commerceiq.tests.AiTriageTest",
+        "name": "optionalLLMIntegrationUsesAllowlistedMetadataAndReturnsAdvice",
+        "status": "passed",
+        "time_seconds": 0.088
+      }
+    ]
+  },
+  "full": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "invalidEmailPreservesCart",
+        "status": "passed",
+        "time_seconds": 0.728
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "changingCartAndSoldOutBehavior",
+        "status": "passed",
+        "time_seconds": 0.969
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[TECH, [KEY, SOLD]](2)",
+        "status": "passed",
+        "time_seconds": 0.46
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[travel, [BAG]](2)",
+        "status": "passed",
+        "time_seconds": 0.463
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "mobileResponsiveCheckout",
+        "status": "passed",
+        "time_seconds": 0.778
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[missing item, []](3)",
+        "status": "passed",
+        "time_seconds": 0.277
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "checkoutReconcilesUiApiAndDatabase[org.testng.TestRunner@2320de08](1)",
+        "status": "passed",
+        "time_seconds": 0.013
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "createsOrderWithServerCalculatedPrice[org.testng.TestRunner@2320de08](1)",
+        "status": "passed",
+        "time_seconds": 0.165
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsInvalidOrdersWithoutPersisting[UNKNOWN, 1, 400, UNKNOWN_SKU, org.testng.TestRunner@2320de08](1)",
+        "status": "passed",
+        "time_seconds": 0.052
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsInvalidOrdersWithoutPersisting[SOLD, 1, 409, OUT_OF_STOCK, org.testng.TestRunner@2320de08](2)",
+        "status": "passed",
+        "time_seconds": 0.001
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "catalogContract[org.testng.TestRunner@2320de08](1)",
+        "status": "passed",
+        "time_seconds": 0.005
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsInvalidOrdersWithoutPersisting[MUG, 0, 400, INVALID_CART, org.testng.TestRunner@2320de08](3)",
+        "status": "passed",
+        "time_seconds": 0.021
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsInvalidOrdersWithoutPersisting[MUG, 6, 400, INVALID_CART, org.testng.TestRunner@2320de08](4)",
+        "status": "passed",
+        "time_seconds": 0.021
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsMixedCartAtomically[org.testng.TestRunner@2320de08](1)",
+        "status": "passed",
+        "time_seconds": 0.008
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "rejectsUnknownOrder[org.testng.TestRunner@2320de08](1)",
+        "status": "passed",
+        "time_seconds": 0.033
+      },
+      {
+        "class": "com.commerceiq.tests.OrdersApiTest",
+        "name": "simultaneousDuplicateCheckoutIsIdempotent[org.testng.TestRunner@2320de08](1)",
+        "status": "passed",
+        "time_seconds": 0.026
+      },
+      {
+        "class": "com.commerceiq.tests.AiTriageTest",
+        "name": "noSecretsOrRawExceptionMessagesInEvidence",
+        "status": "passed",
+        "time_seconds": 0.034
+      },
+      {
+        "class": "com.commerceiq.tests.AiTriageTest",
+        "name": "unavailableLLMDoesNotBreakFallback",
+        "status": "passed",
+        "time_seconds": 0.013
+      },
+      {
+        "class": "com.commerceiq.tests.AiTriageTest",
+        "name": "optionalLLMIntegrationUsesAllowlistedMetadataAndReturnsAdvice",
+        "status": "passed",
+        "time_seconds": 0.014
+      }
+    ]
+  },
+  "perf": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "class": "com.commerceiq.tests.PerformanceTest",
+        "name": "boundedCatalogLoadAndLatencyGate[org.testng.TestRunner@488ffaa3](1)",
+        "status": "passed",
+        "time_seconds": 1.465
+      }
+    ]
+  },
+  "demo": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "class": "com.commerceiq.tests.FailureDemoTest",
+        "name": "demonstrateFailureEvidence",
+        "status": "failed",
+        "time_seconds": 0.479
+      }
+    ]
+  },
+  "cross_browser": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "changingCartAndSoldOutBehavior",
+        "status": "passed",
+        "time_seconds": 0.995
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "changingCartAndSoldOutBehavior",
+        "status": "passed",
+        "time_seconds": 1.428
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "checkoutReconcilesUiApiAndDatabase[org.testng.TestRunner@324ad986](1)",
+        "status": "passed",
+        "time_seconds": 2.235
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "invalidEmailPreservesCart",
+        "status": "passed",
+        "time_seconds": 0.666
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "invalidEmailPreservesCart",
+        "status": "passed",
+        "time_seconds": 0.804
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "mobileResponsiveCheckout",
+        "status": "passed",
+        "time_seconds": 1.02
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "mobileResponsiveCheckout",
+        "status": "passed",
+        "time_seconds": 0.754
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[travel, [BAG]](1)",
+        "status": "passed",
+        "time_seconds": 0.262
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[travel, [BAG]](1)",
+        "status": "passed",
+        "time_seconds": 0.224
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[TECH, [KEY, SOLD]](2)",
+        "status": "passed",
+        "time_seconds": 0.331
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[TECH, [KEY, SOLD]](2)",
+        "status": "passed",
+        "time_seconds": 0.269
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "checkoutReconcilesUiApiAndDatabase[org.testng.TestRunner@240d3d25](1)",
+        "status": "passed",
+        "time_seconds": 0.103
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[missing item, []](3)",
+        "status": "passed",
+        "time_seconds": 0.226
+      },
+      {
+        "class": "com.commerceiq.tests.CheckoutUiTest",
+        "name": "searchableCatalog[missing item, []](3)",
+        "status": "passed",
+        "time_seconds": 0.264
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+Mode: OFFLINE_RULES
+Advisory only; the original scenario remains FAILED.
+
+Reconcile actual UI/API/database evidence against the business rule; do not weaken the assertion.

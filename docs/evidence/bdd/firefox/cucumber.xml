@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="12.797" tests="7" skipped="0" failures="0" errors="0">
+<testcase classname="Reliable storefront shopping and checkout" name="Filter the catalog by product search - #1.1" time="5.367">
+<system-out><![CDATA[
+Given the shopper opens the catalog.........................................passed
+When the shopper searches for "travel"......................................passed
+Then the visible product SKUs are "BAG".....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reliable storefront shopping and checkout" name="Filter the catalog by product search - #1.2" time="5.122">
+<system-out><![CDATA[
+Given the shopper opens the catalog.........................................passed
+When the shopper searches for "TECH"........................................passed
+Then the visible product SKUs are "KEY,SOLD"................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reliable storefront shopping and checkout" name="Confirm a multi-item checkout across UI, API and SQL" time="7.811">
+<system-out><![CDATA[
+Given the shopper opens the catalog.........................................passed
+When the shopper adds these items to the cart:..............................passed
+Then the cart contains 2 units of "MUG".....................................passed
+And the cart total is 759700 minor units....................................passed
+When the shopper checks out with a generated email..........................passed
+Then the storefront confirms the order......................................passed
+And the cart is empty and checkout is disabled..............................passed
+When the order API retrieves the confirmed order............................passed
+Then the API returns HTTP 200...............................................passed
+And the order matches its JSON schema and totals 759700 minor units.........passed
+And the database stores a confirmed order totaling 759700 minor units.......passed
+And the database contains these exact order items:..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reliable storefront shopping and checkout" name="Filter the catalog by product search - #1.3" time="3.774">
+<system-out><![CDATA[
+Given the shopper opens the catalog.........................................passed
+When the shopper searches for "missing item"................................passed
+Then the visible product SKUs are ""........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reliable storefront shopping and checkout" name="Inventory and cart controls prevent invalid purchases" time="5.146">
+<system-out><![CDATA[
+Given the shopper opens the catalog.........................................passed
+Then the shopper cannot add the sold out product "SOLD".....................passed
+And the cart is empty and checkout is disabled..............................passed
+When the shopper adds "KEY" to the cart 2 times.............................passed
+And the shopper removes one "KEY" from the cart.............................passed
+Then the cart contains 1 unit of "KEY"......................................passed
+And the cart total is 699900 minor units....................................passed
+When the shopper removes one "KEY" from the cart............................passed
+Then the cart is empty and checkout is disabled.............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reliable storefront shopping and checkout" name="Invalid email preserves cart contents" time="3.813">
+<system-out><![CDATA[
+Given the shopper opens the catalog.........................................passed
+When the shopper adds "MUG" to the cart 1 time..............................passed
+And the shopper attempts checkout with email "not-an-email".................passed
+Then the storefront displays error "Enter a valid email address."...........passed
+And the cart contains 1 unit of "MUG".......................................passed
+And the cart total is 129900 minor units....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reliable storefront shopping and checkout" name="Complete a responsive mobile purchase" time="3.481">
+<system-out><![CDATA[
+Given the shopper opens the catalog.........................................passed
+Then the viewport is responsive without horizontal overflow.................passed
+When the shopper adds "MUG" to the cart 1 time..............................passed
+And the shopper checks out with a generated email...........................passed
+Then the storefront confirms the order......................................passed
+And the viewport is responsive without horizontal overflow..................passed
+]]></system-out>
+</testcase>
+</testsuite>
